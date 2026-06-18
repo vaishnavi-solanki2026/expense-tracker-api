@@ -1,0 +1,18 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Environment Variables / Secrets
+.env
+
+# Python caching
+__pycache__/
+*.pyc
+
+# IDE settings
+.vscode/
+
+# Local data / Temp files
+tempCoderRunnerFile.py
+transactions.xlsx
