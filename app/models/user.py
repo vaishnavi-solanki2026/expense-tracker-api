@@ -12,3 +12,5 @@ class User(Base):
     # New columns for OTP verification
     is_verified = Column(Boolean, default=False)
     otp = Column(String, nullable=True)
+
+    profile_image_path = Column(String, nullable=True, default=None)

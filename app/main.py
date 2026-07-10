@@ -1,14 +1,14 @@
+import os
 from fastapi import FastAPI, Depends
 from fastapi.security import OAuth2PasswordBearer
+from fastapi.staticfiles import StaticFiles  # 🌟 Static files access karne ke liye import
 from app.database.db import engine, Base 
 from app.models.user import User
 from app.models.transaction import Transaction  
-from app.routes.transaction import router as transaction_router, reports_router
 
-# ✅ Import the specific routers directly from their files
 from app.routes.auth import router as auth_router
 from app.routes.user import router as user_router
-from app.routes.transaction import router as transaction_router
+from app.routes.transaction import router as transaction_router, reports_router
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
@@ -17,11 +17,17 @@ app = FastAPI(
     swagger_ui_parameters={"persistAuthorization": True}  # keeps token saved
 )
 
-# ✅ Include them using their unique imported names
+# 📂 Static directory path check/create karne ke liye
+if not os.path.exists("static"):
+    os.makedirs("static")
+
+# 🌟 SABSE ZAROORI LINE: Taaki aapki profile pics ka folder web par accessible ho jaye
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# Routers include karein
 app.include_router(auth_router)
 app.include_router(user_router)
 app.include_router(transaction_router)
-app.include_router(reports_router)
 
 app.include_router(
     reports_router, 
